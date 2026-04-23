@@ -137,20 +137,23 @@ function dealerMustHit() {
 
 function displayCards(hand, name) {
     process.stdout.write('             ');
-    for (let card in hand) process.stdout.write('+------+ ');
+    for (let card in hand) process.stdout.write('┌──────┐ ');
     process.stdout.write('\n');
     process.stdout.write('             ');
-    for (let card in hand) process.stdout.write('|      | ');
+    for (let card in hand) process.stdout.write('│      │ ');
     process.stdout.write('\n');
     process.stdout.write(`${name} hand: `);
-    for (let card in hand) process.stdout.write(`|  ${hand[card]}  | `);
+    for (let card in hand) process.stdout.write(`│  ${hand[card].slice(0, 2)}  │ `);
     process.stdout.write(` = ${calculateHand(hand)}`);
     process.stdout.write('\n');
     process.stdout.write('             ');
-    for (let card in hand) process.stdout.write('|      | ');
+    for (let card in hand) process.stdout.write('│      │ ');
     process.stdout.write('\n');
     process.stdout.write('             ');
-    for (let card in hand) process.stdout.write('+------+ ');
+    for (let card in hand) process.stdout.write('│      │ ');
+    process.stdout.write('\n');
+    process.stdout.write('             ');
+    for (let card in hand) process.stdout.write('└──────┘ ');
     process.stdout.write('\n');
 }
 
