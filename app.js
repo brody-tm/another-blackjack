@@ -41,10 +41,10 @@ function playGame() {
 
             if (playerHit) {
                 card = dealCard(playerHand);
-                console.log("player was dealt a: " + card);
+                // console.log("player was dealt a: " + card);
                 handValue = calculateHand(playerHand);
                 if (handValue > 21) {
-                    console.log("player bust");
+                    console.log("player busts");
                     playerBust = true;
                     playerStay = true;
                 }
@@ -60,17 +60,20 @@ function playGame() {
         if (!dealerStay) {
             console.log("dealer hits")
             card = dealCard(dealerHand);
-            console.log("dealer was dealt a: " + card);
+            // console.log("dealer was dealt a: " + card);
             handValue = calculateHand(dealerHand);
             if (handValue > 21) {
-                console.log("dealer bust");
+                console.log("dealer busts");
                 dealerBust = true;
                 dealerStay = true;
             }
         }
 
-        console.log("player hand: " + playerHand + ". value: " + calculateHand(playerHand));
-        console.log("dealer hand: " + dealerHand + ". value: " + calculateHand(dealerHand));
+        // console.log("player hand: " + playerHand + ". value: " + calculateHand(playerHand));
+        // console.log("dealer hand: " + dealerHand + ". value: " + calculateHand(dealerHand));
+
+        displayCards(playerHand, "player");
+        displayCards(dealerHand, "dealer");
 
         if (dealerStay && playerStay) {
             break;
@@ -87,8 +90,12 @@ function dealCards() {
     dealCard(playerHand);
     dealCard(dealerHand);
     dealCard(dealerHand);
-    console.log("player starting hand: " + playerHand + ". value: " + calculateHand(playerHand));
-    console.log("dealer starting hand: " + dealerHand + ". value: " + calculateHand(dealerHand));
+
+    // console.log("player starting hand: " + playerHand + ". value: " + calculateHand(playerHand));
+    // console.log("dealer starting hand: " + dealerHand + ". value: " + calculateHand(dealerHand));
+
+    displayCards(playerHand, "player");
+    displayCards(dealerHand, "dealer");
 
     return;
 }
@@ -128,9 +135,26 @@ function dealerMustHit() {
     else return false;
 }
 
-function scoreGame() {
-    console.log("game over");
+function displayCards(hand, name) {
+    process.stdout.write('             ');
+    for (let card in hand) process.stdout.write('+------+ ');
+    process.stdout.write('\n');
+    process.stdout.write('             ');
+    for (let card in hand) process.stdout.write('|      | ');
+    process.stdout.write('\n');
+    process.stdout.write(`${name} hand: `);
+    for (let card in hand) process.stdout.write(`|  ${hand[card]}  | `);
+    process.stdout.write(` = ${calculateHand(hand)}`);
+    process.stdout.write('\n');
+    process.stdout.write('             ');
+    for (let card in hand) process.stdout.write('|      | ');
+    process.stdout.write('\n');
+    process.stdout.write('             ');
+    for (let card in hand) process.stdout.write('+------+ ');
+    process.stdout.write('\n');
+}
 
+function scoreGame() {
     if (dealerBust && playerBust) {
         console.log("it's a draw");
     }
